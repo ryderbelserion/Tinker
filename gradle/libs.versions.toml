@@ -1,0 +1,59 @@
+[versions]
+## Paper API
+paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight/
+run-paper = "3.1.0" # https://github.com/jpenilla/run-task/
+paper = "26.3.build.+" # https://github.com/PaperMC/Paper/
+
+## Velocity API
+velocity = "4.2.1-SNAPSHOT" # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
+
+## Minecraft API
+minecraft = "26.3" # https://minecraft.net/
+
+## Better Annotations
+jspecify = "1.0.1" # https://jspecify.dev/docs/using/
+
+## Gradle API
+shadow = "9.6.1" # https://github.com/GradleUp/shadow/
+
+## Logging API
+tinylog = "2.8.1" # https://tinylog.org/getting-started/
+
+#### Publishing Link
+url = "https://repo.crazycrew.us/releases"
+
+[libraries]
+# https://github.com/PaperMC/paperweight/
+paperweight = { module = "io.papermc.paperweight.userdev:io.papermc.paperweight.userdev.gradle.plugin", version.ref = "paperweight" }
+
+# https://github.com/GradleUp/shadow/
+shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
+# https://github.com/jpenilla/run-task/
+run-velocity = { module = "xyz.jpenilla.run-velocity:xyz.jpenilla.run-velocity.gradle.plugin", version.ref = "run-paper" }
+# https://github.com/jpenilla/run-task
+run-paper = { module = "xyz.jpenilla:run-task", version.ref = "run-paper" }
+
+# https://jspecify.dev/docs/using/
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+
+# https://tinylog.org/getting-started/
+tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
+
+# https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
+velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+[bundles]
+build = [
+    "shadow"
+]
+
+paper = [
+    "paperweight",
+
+    "run-velocity",
+    "run-paper"
+]
+
+tinylog = [
+    "tinylog-impl"
+]

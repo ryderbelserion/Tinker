@@ -1,0 +1,10 @@
+name: 'Tinker'
+main: 'com.ryderbelserion.tinker.paper.TinkerPlugin'
+
+version: '1.0.0'
+api-version: '26.4'
+description: 'Tests the tinker system.'
+
+authors: [ ryderbelserion ]
+
+folia-supported: true

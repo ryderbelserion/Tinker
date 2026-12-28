@@ -1,0 +1,34 @@
+plugins {
+    `java-library`
+}
+
+project.version = rootProject.version
+
+repositories {
+    mavenCentral()
+
+    maven("https://repo.crazycrew.us/releases")
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+tasks {
+    compileJava {
+        options.encoding = Charsets.UTF_8.name()
+        options.release.set(25)
+    }
+
+    javadoc {
+        options.encoding = Charsets.UTF_8.name()
+    }
+
+    processResources {
+        filteringCharset = Charsets.UTF_8.name()
+    }
+
+    jar {
+        enabled = false
+    }
+}
