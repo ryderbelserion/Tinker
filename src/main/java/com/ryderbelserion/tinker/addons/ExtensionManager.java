@@ -1,5 +1,6 @@
 package com.ryderbelserion.tinker.addons;
 
+import com.ryderbelserion.scribe.Scribe;
 import com.ryderbelserion.tinker.addons.api.meta.ExtensionMeta;
 import com.ryderbelserion.tinker.addons.entrypoint.classloaders.SimpleExtensionClassLoader;
 import com.ryderbelserion.tinker.addons.exceptions.InvalidExtensionException;
@@ -7,7 +8,6 @@ import com.ryderbelserion.tinker.addons.utils.FileUtils;
 import com.ryderbelserion.tinker.addons.api.Extension;
 import com.ryderbelserion.tinker.addons.api.interfaces.AbstractExtensionManager;
 import org.jspecify.annotations.NullMarked;
-import org.tinylog.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -22,10 +22,17 @@ public class ExtensionManager implements AbstractExtensionManager {
 
     private final Map<String, Extension> extensions = new ConcurrentHashMap<>();
 
+    private final Scribe scribe;
     private final Path parent; // parent path i.e. the extensions folder
 
-    public ExtensionManager(final Path parent) {
-        this.parent = parent;
+    public ExtensionManager(final Path parent, final String name, final String prefix) {
+        this.scribe = new Scribe(
+                name,
+                prefix,
+                parent.resolve("logs").resolve("latest.logs")
+        );
+
+        this.parent = parent.resolve("extensions");
     }
 
     @Override
@@ -52,6 +59,7 @@ public class ExtensionManager implements AbstractExtensionManager {
         try (final SimpleExtensionClassLoader loader = new SimpleExtensionClassLoader(
                 path,
                 this.parent,
+                this.scribe.get(),
                 new ExtensionMeta(),
                 getClass().getClassLoader()
         )) {
@@ -112,17 +120,17 @@ public class ExtensionManager implements AbstractExtensionManager {
 
     @Override
     public void info(final String message, final Object... params) {
-        Logger.info(message, params);
+        this.scribe.get().info(message.formatted(params));
     }
 
     @Override
     public void warn(final String message, final Object... params) {
-        Logger.warn(message, params);
+        this.scribe.get().warning(message.formatted(params));
     }
 
     @Override
     public void error(final String message, final Object... params) {
-        Logger.error(message, params);
+        this.scribe.get().severe(message.formatted(params));
     }
 
     @Override
@@ -133,5 +141,10 @@ public class ExtensionManager implements AbstractExtensionManager {
     @Override
     public Map<String, Extension> getExtensions() {
         return Collections.unmodifiableMap(this.extensions);
+    }
+
+    @Override
+    public Scribe getScribe() {
+        return this.scribe;
     }
 }

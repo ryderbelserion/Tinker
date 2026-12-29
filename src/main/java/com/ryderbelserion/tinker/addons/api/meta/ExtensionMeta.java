@@ -1,15 +1,14 @@
 package com.ryderbelserion.tinker.addons.api.meta;
 
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.ryderbelserion.tinker.addons.api.interfaces.AbstractExtensionMeta;
 import com.ryderbelserion.tinker.addons.utils.FileUtils;
 import org.jspecify.annotations.NonNull;
-import org.tinylog.Logger;
-import org.tinylog.TaggedLogger;
-import org.tinylog.configuration.Configuration;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
+import java.util.logging.Logger;
 
 public class ExtensionMeta implements AbstractExtensionMeta {
 
@@ -19,6 +18,9 @@ public class ExtensionMeta implements AbstractExtensionMeta {
 
     protected String level;
     protected String format;
+
+    protected Logger parentLogger;
+    protected Logger logger;
 
     protected Path parent;
     protected Path path;
@@ -44,24 +46,20 @@ public class ExtensionMeta implements AbstractExtensionMeta {
         if (this.name.isEmpty()) {
             throw new IllegalStateException("Extension name cannot be empty for %s.".formatted(fileName));
         }
-
-        final String lowercase = this.name.toLowerCase();
-
-        Configuration.set("writer%s".formatted(lowercase), "console");
-        Configuration.set("writer%s.tag".formatted(lowercase), lowercase);
-        Configuration.set("writer%s.level".formatted(lowercase), this.level);
-        Configuration.set("writer%s.format".formatted(lowercase), this.format);
     }
 
-    public void copy(@NonNull final ExtensionMeta meta) {
+    public void copy(@NonNull final ScribeLogger parentLogger, @NonNull final ExtensionMeta meta) {
         this.parent = meta.getParentDirectory();
         this.version = meta.getVersion();
         this.main = meta.getMainClass();
         this.name = meta.getName();
+
+        this.logger = new ExtensionLogger(parentLogger, "[%s]:".formatted(this.name));
+        this.parentLogger = parentLogger;
     }
 
     public void post() {
-        info("Loading the extension {}.", this.name);
+        this.parentLogger.info("Loading the extension %s.".formatted(this.name));
 
         this.path = this.parent.resolve(this.name);
 
@@ -69,24 +67,24 @@ public class ExtensionMeta implements AbstractExtensionMeta {
             try {
                 Files.createDirectory(this.path);
             } catch (final IOException ignored) {
-                warn("Failed to create directory %s.", this.path);
+                this.parentLogger.warning("Failed to create directory %s.".formatted(this.path));
             }
         }
     }
 
     @Override
     public void info(final String message, final Object... params) {
-        getLogger().info(message, params);
+        this.logger.info(message.formatted(params));
     }
 
     @Override
     public void warn(final String message, final Object... params) {
-        getLogger().warn(message, params);
+        this.logger.warning(message.formatted(params));
     }
 
     @Override
     public void error(final String message, final Object... params) {
-        getLogger().error(message, params);
+        this.logger.severe(message.formatted(params));
     }
 
     @Override
@@ -100,8 +98,8 @@ public class ExtensionMeta implements AbstractExtensionMeta {
     }
 
     @Override
-    public TaggedLogger getLogger() {
-        return Logger.tag(this.name.toLowerCase());
+    public Logger getLogger() {
+        return this.logger;
     }
 
     @Override

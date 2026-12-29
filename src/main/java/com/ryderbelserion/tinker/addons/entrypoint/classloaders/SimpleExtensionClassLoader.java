@@ -1,5 +1,6 @@
 package com.ryderbelserion.tinker.addons.entrypoint.classloaders;
 
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.ryderbelserion.tinker.addons.api.Extension;
 import com.ryderbelserion.tinker.addons.api.meta.ExtensionMeta;
 import com.ryderbelserion.tinker.addons.exceptions.InvalidExtensionException;
@@ -28,7 +29,7 @@ public class SimpleExtensionClassLoader extends URLClassLoader {
 
     protected boolean isDisabling;
 
-    public SimpleExtensionClassLoader(final Path path, final Path parent,
+    public SimpleExtensionClassLoader(final Path path, final Path parent, final ScribeLogger logger,
                                       final ExtensionMeta extensionMeta, final ClassLoader loader) throws IOException, InvalidExtensionException {
         super(path.getFileName().toString(), new URL[]{path.toUri().toURL()}, loader);
 
@@ -67,7 +68,7 @@ public class SimpleExtensionClassLoader extends URLClassLoader {
 
         try {
             this.extension = constructor.newInstance();
-            this.extension.copy(extensionMeta);
+            this.extension.copy(logger, extensionMeta);
         } catch (final InstantiationException exception) {
             throw new InvalidExtensionException("Main Class %s must not be abstract!".formatted(mainClass), exception);
         } catch (final IllegalAccessException exception) {

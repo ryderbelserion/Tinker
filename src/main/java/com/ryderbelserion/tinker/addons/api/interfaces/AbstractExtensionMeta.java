@@ -1,7 +1,7 @@
 package com.ryderbelserion.tinker.addons.api.interfaces;
 
-import org.tinylog.TaggedLogger;
 import java.nio.file.Path;
+import java.util.logging.Logger;
 
 public interface AbstractExtensionMeta {
 
@@ -19,7 +19,7 @@ public interface AbstractExtensionMeta {
 
     void error(final String message, final Object... params);
 
-    TaggedLogger getLogger();
+    Logger getLogger();
 
     String getName();
 

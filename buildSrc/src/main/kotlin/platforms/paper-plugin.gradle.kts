@@ -1,7 +1,7 @@
 plugins {
     id("io.papermc.paperweight.userdev")
 
-    id("shadow-plugin")
+    id("java-plugin")
 }
 
 val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")

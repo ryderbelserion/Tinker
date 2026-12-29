@@ -5,5 +5,5 @@ plugins {
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    api(project(":tinker-common"))
+    compileOnly(project(":"))
 }

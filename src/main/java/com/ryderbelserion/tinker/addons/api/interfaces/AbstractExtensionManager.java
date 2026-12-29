@@ -1,5 +1,6 @@
 package com.ryderbelserion.tinker.addons.api.interfaces;
 
+import com.ryderbelserion.scribe.Scribe;
 import com.ryderbelserion.tinker.addons.api.Extension;
 import com.ryderbelserion.tinker.addons.exceptions.InvalidExtensionException;
 import org.jspecify.annotations.NullMarked;
@@ -36,4 +37,6 @@ public interface AbstractExtensionManager {
     int getLoadedExtensionCount();
 
     Map<String, Extension> getExtensions();
+
+    Scribe getScribe();
 }

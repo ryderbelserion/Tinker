@@ -7,7 +7,7 @@ public class TinkerPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        final ExtensionManager extensionManager = new ExtensionManager(getDataPath().resolve("extensions"));
+        final ExtensionManager extensionManager = new ExtensionManager(getDataPath().resolve("extensions"), "tinker", "Client thread");
 
         extensionManager.init(1);
     }

@@ -20,7 +20,7 @@ public class TinkerPlugin {
 
     @Subscribe
     public void onProxyInitializeEvent(ProxyInitializeEvent event) {
-        final ExtensionManager extensionManager = new ExtensionManager(this.path.resolve("extensions"));
+        final ExtensionManager extensionManager = new ExtensionManager(this.path, "tinker", "Client thread");
 
         extensionManager.init(1);
     }

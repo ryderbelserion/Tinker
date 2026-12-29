@@ -1,40 +1,34 @@
 plugins {
+    id("com.gradleup.shadow") version "9.6.1"
+
     id("xyz.jpenilla.run-velocity")
     id("xyz.jpenilla.run-paper")
 
-    `shadow-plugin`
+    `publish-plugin`
 }
 
-rootProject.group = "com.ryderbelserion.tinker"
-rootProject.version = "1.0.0"
-
-tasks.register("publishLocally") {
-    description = "Publishes the library to the local repository!"
-    group = "tinker"
-
-    notCompatibleWithConfigurationCache("The publish task is incompatible with the configuration cache.")
-
-    dependsOn(subprojects.map { subproject -> subproject.tasks.matching { project -> project.name == "publishToMavenLocal" } })
-}
-
-tasks.register("publish") {
-    description = "Publishes the library to the remote repository!"
-    group = "tinker"
-
-    notCompatibleWithConfigurationCache("The publish task is incompatible with the configuration cache.")
-
-    dependsOn(subprojects.map { subproject -> subproject.tasks.matching { project -> project.name == "publish" } })
+dependencies {
+    implementation(libs.scribe.api)
+    implementation(libs.jspecify)
 }
 
 tasks {
     shadowJar {
-        val plugins = subprojects.filter { subproject -> subproject.name.contains("example") }.map { project -> project.tasks.shadowJar }
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+        val plugins = subprojects.map { project -> project.tasks.jar }
 
         dependsOn(plugins)
 
         plugins.forEach { plugin ->
-            from(zipTree(plugin.flatMap { project -> project.archiveFile })) { exclude("META-INF/MANIFEST.MF") }
+            from(zipTree(plugin.flatMap { project -> project.archiveFile }))
         }
+
+        archiveClassifier.set("")
+    }
+
+    jar {
+        enabled = false
     }
 
     runPaper.folia.registerTask()

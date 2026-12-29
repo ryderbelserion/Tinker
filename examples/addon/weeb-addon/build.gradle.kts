@@ -1,16 +1,16 @@
 plugins {
-    `shadow-plugin`
+    `java-plugin`
 }
 
 project.group = "${rootProject.group}.weebs"
 project.version = "1.0.0"
 
 dependencies {
-    compileOnlyApi(project(":tinker-common"))
+    compileOnlyApi(project(":"))
 }
 
 tasks {
-    shadowJar {
-        destinationDirectory.set(rootDir.resolve("run").resolve("velocity").resolve("plugins").resolve("fusion").resolve("extensions"))
+    jar {
+        destinationDirectory.set(rootDir.resolve("run").resolve("velocity").resolve("plugins").resolve("tinker").resolve("extensions"))
     }
 }

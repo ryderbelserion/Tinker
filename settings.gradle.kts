@@ -9,10 +9,8 @@ rootProject.name = "Tinker"
 listOf(
     "examples/addon/weeb-addon" to "weeb-addon",
 
-    "examples/paper" to "paper",
     "examples/velocity" to "velocity",
-
-    "common" to "common"
+    "examples/paper" to "paper",
 ).forEach {
     includeProject(it.first, it.second)
 }

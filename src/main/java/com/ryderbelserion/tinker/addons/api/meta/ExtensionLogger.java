@@ -1,0 +1,25 @@
+package com.ryderbelserion.tinker.addons.api.meta;
+
+import com.ryderbelserion.scribe.objects.ScribeLogger;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
+
+public class ExtensionLogger extends ScribeLogger {
+
+    private final Logger logger;
+
+    public ExtensionLogger(final Logger logger, final String name) {
+        super(logger.getName() + name, name);
+
+        setLevel(logger.getLevel());
+
+        this.logger = logger;
+    }
+
+    @Override
+    public void log(final LogRecord record) {
+        record.setMessage("%s %s".formatted(this.getPrefix(), record.getMessage()));
+
+        this.logger.log(record);
+    }
+}
