@@ -27,10 +27,6 @@ tasks {
         archiveClassifier.set("")
     }
 
-    jar {
-        enabled = false
-    }
-
     runPaper.folia.registerTask()
 
     runServer {
