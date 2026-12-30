@@ -8,8 +8,8 @@ plugins {
 }
 
 dependencies {
-    implementation(libs.scribe.api)
-    implementation(libs.jspecify)
+    api(libs.scribe.api)
+    api(libs.jspecify)
 }
 
 tasks {
