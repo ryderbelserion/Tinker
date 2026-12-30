@@ -8,6 +8,7 @@ rootProject.name = "Tinker"
 
 listOf(
     "examples/addon/weeb-addon" to "weeb-addon",
+    "examples/addon/tebex" to "tebex-addon",
 
     "examples/velocity" to "velocity",
     "examples/paper" to "paper",

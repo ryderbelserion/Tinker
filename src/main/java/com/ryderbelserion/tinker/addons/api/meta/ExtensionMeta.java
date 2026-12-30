@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
-import java.util.logging.Logger;
 
 public class ExtensionMeta implements AbstractExtensionMeta {
 
@@ -98,7 +97,7 @@ public class ExtensionMeta implements AbstractExtensionMeta {
     }
 
     @Override
-    public Logger getLogger() {
+    public ScribeLogger getLogger() {
         return this.logger;
     }
 

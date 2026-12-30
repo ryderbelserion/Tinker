@@ -11,6 +11,6 @@ dependencies {
 
 tasks {
     jar {
-        destinationDirectory.set(rootDir.resolve("run").resolve("velocity").resolve("plugins").resolve("tinker").resolve("extensions"))
+        destinationDirectory.set(rootDir.resolve("run").resolve("paper").resolve("plugins").resolve("Tinker").resolve("extensions"))
     }
 }
