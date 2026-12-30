@@ -19,8 +19,8 @@ public class ExtensionMeta implements AbstractExtensionMeta {
     protected String level;
     protected String format;
 
-    protected Logger parentLogger;
-    protected Logger logger;
+    protected ExtensionLogger logger;
+    protected ScribeLogger scribe;
 
     protected Path parent;
     protected Path path;
@@ -48,18 +48,18 @@ public class ExtensionMeta implements AbstractExtensionMeta {
         }
     }
 
-    public void copy(@NonNull final ScribeLogger parentLogger, @NonNull final ExtensionMeta meta) {
+    public void copy(@NonNull final ScribeLogger scribe, @NonNull final ExtensionMeta meta) {
         this.parent = meta.getParentDirectory();
         this.version = meta.getVersion();
         this.main = meta.getMainClass();
         this.name = meta.getName();
 
-        this.logger = new ExtensionLogger(parentLogger, "[%s]:".formatted(this.name));
-        this.parentLogger = parentLogger;
+        this.logger = new ExtensionLogger(scribe, "[%s]:".formatted(this.name));
+        this.scribe = scribe;
     }
 
     public void post() {
-        this.parentLogger.info("Loading the extension %s.".formatted(this.name));
+        this.scribe.info("Loading the extension {0}.", this.name);
 
         this.path = this.parent.resolve(this.name);
 
@@ -67,24 +67,24 @@ public class ExtensionMeta implements AbstractExtensionMeta {
             try {
                 Files.createDirectory(this.path);
             } catch (final IOException ignored) {
-                this.parentLogger.warning("Failed to create directory %s.".formatted(this.path));
+                this.scribe.warn("Failed to create directory {0}.", this.path);
             }
         }
     }
 
     @Override
     public void info(final String message, final Object... params) {
-        this.logger.info(message.formatted(params));
+        this.logger.info(message, params);
     }
 
     @Override
     public void warn(final String message, final Object... params) {
-        this.logger.warning(message.formatted(params));
+        this.logger.warn(message, params);
     }
 
     @Override
     public void error(final String message, final Object... params) {
-        this.logger.severe(message.formatted(params));
+        this.logger.error(message, params);
     }
 
     @Override

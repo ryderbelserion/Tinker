@@ -29,7 +29,7 @@ public class ExtensionManager implements AbstractExtensionManager {
         this.scribe = new Scribe(
                 name,
                 prefix,
-                parent.resolve("logs").resolve("latest.logs")
+                parent.resolve("logs").resolve("latest.log")
         );
 
         this.parent = parent.resolve("extensions");

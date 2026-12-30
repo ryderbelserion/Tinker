@@ -19,11 +19,11 @@ public class WeebsAddon extends Extension {
             }
         }
 
-        info("Guten Tag!");
+        info("Guten {0}!", "Tag");
     }
 
     @Override
     public void onDisable() {
-        info("Guten Nacht!");
+        info("Guten {0}!", "Nacht");
     }
 }
