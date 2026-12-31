@@ -1,6 +1,7 @@
 package com.ryderbelserion.tinker.addons;
 
 import com.ryderbelserion.scribe.Scribe;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.ryderbelserion.scribe.objects.other.Pen;
 import com.ryderbelserion.tinker.addons.api.meta.ExtensionMeta;
 import com.ryderbelserion.tinker.addons.entrypoint.classloaders.SimpleExtensionClassLoader;
@@ -8,7 +9,10 @@ import com.ryderbelserion.tinker.addons.exceptions.InvalidExtensionException;
 import com.ryderbelserion.tinker.addons.utils.FileUtils;
 import com.ryderbelserion.tinker.addons.api.Extension;
 import com.ryderbelserion.tinker.addons.api.interfaces.AbstractExtensionManager;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.Nullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,6 +28,7 @@ public class ExtensionManager implements AbstractExtensionManager {
     private final Map<String, Extension> extensions = new ConcurrentHashMap<>();
 
     private final Scribe scribe;
+    private final ScribeLogger logger;
     private final Path parent; // parent path i.e. the extensions folder
 
     public ExtensionManager(final Path parent, final String name, final String prefix, final Pen pen) {
@@ -33,6 +38,7 @@ public class ExtensionManager implements AbstractExtensionManager {
                 pen,
                 parent.resolve("logs").resolve("latest.log")
         );
+        this.logger = this.scribe.get();
 
         this.parent = parent.resolve("extensions");
     }
@@ -87,7 +93,12 @@ public class ExtensionManager implements AbstractExtensionManager {
 
         extension.setEnabled(false);
 
-        this.extensions.remove(extension.getName());
+        final String name = extension.getName();
+
+        this.scribe.get(name).close();
+        this.scribe.remove(name);
+
+        this.extensions.remove(name);
     }
 
     @Override
@@ -121,18 +132,36 @@ public class ExtensionManager implements AbstractExtensionManager {
     }
 
     @Override
-    public void info(final String message, final Object... params) {
-        this.scribe.get().info(message.formatted(params));
+    @NullUnmarked
+    public void info(@NonNull final String message, final Object @Nullable ... params) {
+        this.logger.info(message, params);
     }
 
     @Override
-    public void warn(final String message, final Object... params) {
-        this.scribe.get().warning(message.formatted(params));
+    public void info(final String message) {
+        info(message, (Object[]) null);
     }
 
     @Override
-    public void error(final String message, final Object... params) {
-        this.scribe.get().severe(message.formatted(params));
+    @NullUnmarked
+    public void warn(@NonNull final String message, final Object @Nullable ... params) {
+        this.logger.warn(message, params);
+    }
+
+    @Override
+    public void warn(final String message) {
+        warn(message, (Object[]) null);
+    }
+
+    @Override
+    @NullUnmarked
+    public void error(@NonNull final String message, final Object @Nullable ... params) {
+        this.logger.error(message, params);
+    }
+
+    @Override
+    public void error(final String message) {
+        error(message, (Object[]) null);
     }
 
     @Override

@@ -2,7 +2,6 @@ package com.ryderbelserion.tinker.addons.api.meta;
 
 import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.ryderbelserion.scribe.objects.other.Pen;
-
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 
@@ -20,6 +19,10 @@ public class ExtensionLogger extends ScribeLogger {
 
     @Override
     public void log(final LogRecord record) {
+        if (!this.logger.isLoggable(record.getLevel())) {
+            return;
+        }
+
         record.setMessage("%s %s".formatted(this.getPrefix(), record.getMessage()));
 
         this.logger.log(record);
