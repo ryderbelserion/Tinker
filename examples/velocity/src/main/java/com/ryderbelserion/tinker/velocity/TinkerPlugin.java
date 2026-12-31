@@ -1,6 +1,7 @@
 package com.ryderbelserion.tinker.velocity;
 
 import com.google.inject.Inject;
+import com.ryderbelserion.scribe.objects.other.Pen;
 import com.ryderbelserion.tinker.addons.ExtensionManager;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
@@ -20,7 +21,9 @@ public class TinkerPlugin {
 
     @Subscribe
     public void onProxyInitializeEvent(ProxyInitializeEvent event) {
-        final ExtensionManager extensionManager = new ExtensionManager(this.path, "tinker", "Client thread");
+        final ExtensionManager extensionManager = new ExtensionManager(this.path, "Tinker", "Client thread",
+                Pen.of().withConsole("[{name}] {color}{message}{reset}{separator}").withFile("[{date}] [{prefix}/{color}{level}{reset}]: {color}{message}{reset}{separator}")
+        );
 
         extensionManager.init(1);
     }

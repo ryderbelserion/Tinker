@@ -13,7 +13,7 @@ minecraft = "26.4.1" # https://minecraft.net/
 ## Better Annotations
 jspecify = "1.0.1" # https://jspecify.dev/docs/using/
 
-scribe = "3.2.1" # https://github.com/ryderbelserion/Scribe
+scribe = "3.3.0" # https://github.com/ryderbelserion/Scribe
 
 ## Gradle API
 vanniktech = "0.37.0" # https://github.com/vanniktech/gradle-maven-publish-plugin/

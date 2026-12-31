@@ -1,6 +1,7 @@
 package com.ryderbelserion.tinker.addons;
 
 import com.ryderbelserion.scribe.Scribe;
+import com.ryderbelserion.scribe.objects.other.Pen;
 import com.ryderbelserion.tinker.addons.api.meta.ExtensionMeta;
 import com.ryderbelserion.tinker.addons.entrypoint.classloaders.SimpleExtensionClassLoader;
 import com.ryderbelserion.tinker.addons.exceptions.InvalidExtensionException;
@@ -25,10 +26,11 @@ public class ExtensionManager implements AbstractExtensionManager {
     private final Scribe scribe;
     private final Path parent; // parent path i.e. the extensions folder
 
-    public ExtensionManager(final Path parent, final String name, final String prefix) {
+    public ExtensionManager(final Path parent, final String name, final String prefix, final Pen pen) {
         this.scribe = new Scribe(
                 name,
                 prefix,
+                pen,
                 parent.resolve("logs").resolve("latest.log")
         );
 
