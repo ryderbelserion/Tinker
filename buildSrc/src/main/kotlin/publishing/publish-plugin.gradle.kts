@@ -22,7 +22,7 @@ publishing {
             pom {
                 name.set(projectName)
                 description.set(rootProject.description)
-                inceptionYear.set("2027")
+                inceptionYear.set("2026")
 
                 url.set("https://github.com/$author/$projectName/")
 
