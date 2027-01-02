@@ -1,49 +1,43 @@
 [versions]
 ## Paper API
-paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight/
 run-paper = "3.2.0" # https://github.com/jpenilla/run-task/
-paper = "26.4.1.build.+" # https://github.com/PaperMC/Paper/
-
-## Velocity API
 velocity = "4.4.2-SNAPSHOT" # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
+papermc = "26.4.1.build.+" # https://papermc.io/
 
-## Minecraft API
-minecraft = "26.4.1" # https://minecraft.net/
-
-## Better Annotations
+## JSpecify API
 jspecify = "1.0.1" # https://jspecify.dev/docs/using/
 
-scribe = "3.4.0" # https://github.com/ryderbelserion/Scribe
+## Ryder API
+scribe = "3.4.0" # https://github.com/ryderbelserion/Scribe/
 
 ## Gradle API
-vanniktech = "0.37.0" # https://github.com/vanniktech/gradle-maven-publish-plugin/
+shadow = "9.6.1" # https://github.com/GradleUp/shadow/
+
 [libraries]
-# https://github.com/PaperMC/paperweight/
-paperweight = { module = "io.papermc.paperweight.userdev:io.papermc.paperweight.userdev.gradle.plugin", version.ref = "paperweight" }
-
-# https://github.com/vanniktech/gradle-maven-publish-plugin/
-vanniktech = { module = "com.vanniktech.maven.publish:com.vanniktech.maven.publish.gradle.plugin", version.ref = "vanniktech" }
-
 # https://github.com/jpenilla/run-task/
 run-velocity = { module = "xyz.jpenilla.run-velocity:xyz.jpenilla.run-velocity.gradle.plugin", version.ref = "run-paper" }
-# https://github.com/jpenilla/run-task
+# https://github.com/jpenilla/run-task/
 run-paper = { module = "xyz.jpenilla:run-task", version.ref = "run-paper" }
 
 # https://jspecify.dev/docs/using/
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 
+# https://github.com/ryderbelserion/Scribe
 scribe-api = { module = "com.ryderbelserion.scribe:scribe", version.ref = "scribe" }
 
-# https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
+# https://papermc.io/
 velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+papermc = { module = "io.papermc.paper:paper-api", version.ref = "papermc" }
+
+# https://github.com/GradleUp/shadow/
+shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
 [bundles]
 build = [
-    "vanniktech"
+    "shadow"
 ]
 
 paper = [
-    "paperweight",
-
     "run-velocity",
     "run-paper"
 ]

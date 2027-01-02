@@ -1,3 +1,7 @@
+/*
+* Copyright (c) 2026 Ryder Belserion
+* SPDX-License-Identifier: MIT
+*/
 package com.ryderbelserion.tinker.addons.api.interfaces;
 
 import com.ryderbelserion.scribe.Scribe;

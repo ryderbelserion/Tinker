@@ -1,9 +1,6 @@
+import utils.convertList
+
 plugins {
-    id("com.gradleup.shadow") version "9.6.1"
-
-    id("xyz.jpenilla.run-velocity")
-    id("xyz.jpenilla.run-paper")
-
     `publish-plugin`
 }
 
@@ -12,41 +9,26 @@ dependencies {
     api(libs.jspecify)
 }
 
+val header = listOf(
+    "/*",
+    "* Copyright (c) 2026 Ryder Belserion",
+    "* SPDX-License-Identifier: MIT",
+    "*/"
+).convertList()
+
 tasks {
-    shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    register("headers") {
+        group = rootProject.name.lowercase()
+        description = "Appends a license header to each class!"
 
-        val plugins = subprojects.map { project -> project.tasks.jar }
+        rootProject.fileTree("src") {
+            include("**/*.java")
+        }.forEach { file ->
+            val content = file.readText()
 
-        dependsOn(plugins)
-
-        plugins.forEach { plugin ->
-            from(zipTree(plugin.flatMap { project -> project.archiveFile }))
+            if (!content.contains("SPDX-License-Identifier:")) {
+                file.writeText(header + content)
+            }
         }
-
-        archiveClassifier.set("")
-    }
-
-    runPaper.folia.registerTask()
-
-    runServer {
-        jvmArgs("-Dnet.kyori.ansi.colorLevel=truecolor")
-        jvmArgs("-Dcom.mojang.eula.agree=true")
-
-        defaultCharacterEncoding = Charsets.UTF_8.name()
-
-        minecraftVersion(libs.versions.minecraft.get())
-
-        pluginJars.setFrom(rootProject.tasks.jar)
-
-        runDirectory(rootDir.resolve("run").resolve("paper"))
-    }
-
-    runVelocity {
-        velocityVersion(libs.versions.velocity.get())
-
-        pluginJars.setFrom(rootProject.tasks.jar)
-
-        runDirectory(rootDir.resolve("run").resolve("velocity"))
     }
 }

@@ -1,15 +1,13 @@
 plugins {
-    id("io.papermc.paperweight.userdev")
-
     id("java-plugin")
 }
 
 val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
 
 repositories {
-    maven("https://papermc.io/repo/repository/maven-public")
+    maven("https://repo.papermc.io/repository/maven-public/")
 }
 
 dependencies {
-    paperweight.paperDevBundle(libs.findVersion("paper").get().toString())
+    compileOnly(libs.findLibrary("papermc").get())
 }
