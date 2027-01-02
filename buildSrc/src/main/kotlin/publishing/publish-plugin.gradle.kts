@@ -10,6 +10,11 @@ val projectName = rootProject.name
 
 val env: Map<String, String> = System.getenv()
 
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
 publishing {
     publications {
         create<MavenPublication>("maven") {
