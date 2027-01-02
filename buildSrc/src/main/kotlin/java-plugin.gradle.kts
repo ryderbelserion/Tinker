@@ -11,7 +11,10 @@ repositories {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+        vendor.set(JvmVendorSpec.AMAZON)
+    }
 }
 
 tasks {
@@ -20,11 +23,9 @@ tasks {
         options.release.set(25)
     }
 
-    javadoc {
-        options.encoding = Charsets.UTF_8.name()
-    }
-
     processResources {
         filteringCharset = Charsets.UTF_8.name()
+
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 }
